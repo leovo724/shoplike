@@ -1,0 +1,207 @@
+{layout name="layout1" /}
+<style>
+    .layui-form-label {
+        width: 156px;
+    }
+
+    .tips {
+        color: red;
+    }
+
+    .layui-form-item .layui-input-inline {
+        width: 410px;
+    }
+
+    .layui-input,.layui-textarea {
+        display: inline-block;
+        width: 80%;
+    }
+
+    .upload-btn {
+        background-color: #5fb878;
+        border-color: #5fb878;
+    }
+
+    .version-table {
+        margin-top: 20px;
+    }
+
+    .status-success {
+        color: #5fb878;
+    }
+
+    .status-fail {
+        color: #ff5722;
+	    cursor: pointer;
+    }
+</style>
+
+<div class="wrapper">
+    <div class="layui-card">
+        <div class="layui-card-body">
+            <div
+                class="layui-collapse like-layui-collapse"
+                lay-accordion=""
+                style="border: 1px dashed #c4c4c4"
+            >
+                <div class="layui-colla-item">
+                    <h2
+                        class="layui-colla-title like-layui-colla-title"
+                        style="background-color: #fff"
+                    >
+                        操作提示
+                    </h2>
+                    <div class="layui-colla-content layui-show">
+	                    1.首次使用小程序一键上传，先安装好node环境，然后在终端下使用cd命令进到项目下的server/extend/miniprogram-ci目录，运行命令 npm install miniprogram-ci --save 建议使用node最新版本。
+	                    <br>
+	                    2.小程序上传前，请先到本系统的“小程序配置”设置小程序代码上传密钥，如已配置，请忽略。
+	                    <br>
+	                    3.小程序上传成功后，需要前往小程序后台提交审核。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	    <div class="layui-form-item div-flex">
+		    <fieldset class="layui-elem-field layui-field-title">
+			    <legend>小程序代码上传</legend>
+		    </fieldset>
+	    </div>
+        <div class="layui-card-body" pad15>
+            <div class="layui-form" lay-filter="upload-form">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">版本号：</label>
+                    <div class="layui-input-inline">
+                        <input
+                            type="text"
+                            name="version"
+                            value="{$version}"
+                            class="layui-input"
+                            autocomplete="off"
+                            lay-verify="required"
+                            placeholder="请输入版本号"
+                        />
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">项目备注：</label>
+                    <div class="layui-input-inline">
+	                    <textarea placeholder="请输入项目备注（选填）" class="layui-textarea" name="upload_desc"></textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"></label>
+                    <div class="layui-input-block">
+                        <button
+                            type="button"
+                            class="layui-btn {$view_theme_color}"
+                            lay-submit
+                            lay-filter="upload-submit"
+                        >
+                            上传小程序
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	    <div class="layui-form-item div-flex">
+		    <fieldset class="layui-elem-field layui-field-title">
+			    <legend>上传记录</legend>
+		    </fieldset>
+	    </div>
+        <div class="layui-card-body" pad15>
+	        <table id="log-lists" lay-filter="log-lists"></table>
+	        <script type="text/html" id="status">
+		        {{# if(d.status == 1){ }}
+		        <span class="status-success">{{d.status_desc}}</span>
+		        {{# }else if(d.status == 2){ }}
+		        <span class="status-fail fail-reason" data-reason="{{= d.fail_reason}}">{{d.status_desc}}</span>
+		        {{# }else{ }}
+		        <span>{{d.status_desc}}</span>
+		        {{# } }}
+	        </script>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use(["form", "layer"], function () {
+        var form = layui.form;
+        var layer = layui.layer;
+	    var $ = layui.$;
+	    var table = layui.table;
+
+	    getLogList()
+	    function getLogList() {
+		    like.tableLists('#log-lists', '{:url("wechat.mnp/uploadMnpLog")}', [
+			    {field: 'version', title: '版本号'}
+			    ,{field: 'status', title: '状态', templet: '#status'}
+			    ,{field: 'admin_desc', title: '操作人'}
+			    ,{field: 'create_time',  title:'上传时间'}
+		    ]);
+	    }
+
+		$(document).on('click', '.fail-reason', function () {
+			const reason = $(this).attr('data-reason')
+			const html = '<div style="overflow-y: auto;max-height: 500px;max-width: 500px;word-wrap: break-word;">'+reason+'</div>'
+			layer.open({
+				type: 4,
+				content: [html, '.fail-reason'],
+				tips: 1,
+				fixed: false,
+				shadeClose: true,
+				closeBtn: 0
+			});
+		});
+
+        // 监听提交
+        form.on("submit(upload-submit)", function (data) {
+            var field = data.field;
+
+            // if (!field.version) {
+            //     layer.msg("请输入版本号");
+            //     return false;
+            // }
+
+            layer.confirm(
+                "确定要上传小程序代码吗？",
+                { icon: 3, title: "提示" },
+                function (index) {
+                    layer.close(index);
+
+                    // 显示加载层
+                    var loadIndex = layer.load(1, {
+                        shade: [0.1, "#fff"],
+                    });
+
+	                like.ajax({
+		                url:'{:url("wechat.mnp/uploadMnp")}',
+		                data:field,
+		                type:"post",
+		                success:function(res)
+		                {
+			                layer.close(loadIndex);
+			                if (res.code == 1) {
+				                layer.msg("上传成功", { icon: 1 });
+				                table.reload('log-lists');
+			                } else {
+				                layer.msg(res.msg || "上传失败", { icon: 2 });
+			                }
+		                },
+		                error:function()
+		                {
+			                layer.close(loadIndex);
+			                layer.msg("上传失败", { icon: 2 });
+		                }
+	                });
+                }
+            );
+
+            return false;
+        });
+
+    });
+</script>

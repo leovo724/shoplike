@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "选择城市",
+  "usingComponents": {
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-loading": "/components/uview-ui/components/u-loading/u-loading",
+    "loading-view": "/components/loading-view/loading-view"
+  }
+}

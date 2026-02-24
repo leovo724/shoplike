@@ -1,0 +1,24 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "商品详情",
+  "usingComponents": {
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "bubble-tips": "/components/bubble-tips/bubble-tips",
+    "product-swiper": "/components/product-swiper/product-swiper",
+    "price-format": "/components/price-format/price-format",
+    "u-count-down": "/components/uview-ui/components/u-count-down/u-count-down",
+    "get-coupon": "/components/get-coupon/get-coupon",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "goods-shop": "/components/goods-shop/goods-shop",
+    "u-parse": "/components/uview-ui/components/u-parse/u-parse",
+    "u-badge": "/components/uview-ui/components/u-badge/u-badge",
+    "goods-column": "/components/goods-column/goods-column",
+    "spec-popup": "/components/spec-popup/spec-popup",
+    "share-popup": "/components/share-popup/share-popup",
+    "float-tab": "/components/float-tab/float-tab",
+    "loading-view": "/components/loading-view/loading-view"
+  }
+}

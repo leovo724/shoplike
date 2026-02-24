@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的订单",
+  "usingComponents": {
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "order-list": "/components/order-list/order-list",
+    "float-tab": "/components/float-tab/float-tab"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "u-tag": "/components/uview-ui/components/u-tag/u-tag",
+    "price-format": "/components/price-format/price-format"
+  }
+}

@@ -1,0 +1,1 @@
+<view class="record-cell flex row-between data-v-5c572715"><view class="data-v-5c572715"><view class="remark md data-v-5c572715">{{remark}}</view><view class="time m-t-10 muted sm data-v-5c572715">{{date}}</view></view><view class="black data-v-5c572715"><view class="{{['money','lg','data-v-5c572715',(type==1)?'primary':'']}}">{{money}}</view></view></view>

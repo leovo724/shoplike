@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "售后详情",
+  "usingComponents": {
+    "shop-title": "/components/shop-title/shop-title",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "price-format": "/components/price-format/price-format",
+    "u-modal": "/components/uview-ui/components/u-modal/u-modal"
+  }
+}

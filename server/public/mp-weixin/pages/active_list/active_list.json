@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "商品列表",
+  "usingComponents": {
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "u-divider": "/components/uview-ui/components/u-divider/u-divider",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

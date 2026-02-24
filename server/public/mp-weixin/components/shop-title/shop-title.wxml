@@ -1,0 +1,1 @@
+<view data-event-opts="{{[['tap',[['toShop',['$event']]]]]}}" class="shop-title flex data-v-63c02cb4" catchtap="__e"><view class="shop-name line-1 bold data-v-63c02cb4">{{shop.shop_name||shop.name||name}}</view><block wx:if="{{isLink}}"><u-icon class="m-l-10 m-r-20 data-v-63c02cb4" vue-id="4bb0b462-1" name="arrow-right" size="28" bind:__l="__l"></u-icon></block></view>

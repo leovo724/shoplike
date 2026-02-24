@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "直播间",
+  "usingComponents": {
+    "live-item": "/components/live-item/live-item"
+  }
+}

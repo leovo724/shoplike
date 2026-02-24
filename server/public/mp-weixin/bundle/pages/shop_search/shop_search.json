@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "商品搜索",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "u-sticky": "/components/uview-ui/components/u-sticky/u-sticky",
+    "sort-nav": "/components/sort-nav/sort-nav",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "商品搜索",
+  "disableScroll": true,
+  "usingComponents": {
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "sort-nav": "/components/sort-nav/sort-nav",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

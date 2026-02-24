@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "分类",
+  "disableScroll": true,
+  "usingComponents": {
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "cate-two": "/components/cate-two/cate-two",
+    "cate-one": "/components/cate-one/cate-one",
+    "tabbar": "/components/tabbar/tabbar"
+  }
+}

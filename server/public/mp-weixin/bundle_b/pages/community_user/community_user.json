@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "loading-view": "/components/loading-view/loading-view",
+    "u-modal": "/components/uview-ui/components/u-modal/u-modal",
+    "community-like": "/bundle_b/pages/community_user/components/community-like",
+    "community-works": "/bundle_b/pages/community_user/components/community-works"
+  }
+}

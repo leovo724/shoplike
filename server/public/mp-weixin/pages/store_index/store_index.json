@@ -1,0 +1,20 @@
+{
+  "navigationBarTitleText": "店铺主页",
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "shop-stop": "/components/shop-stop/shop-stop",
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-tabs": "/components/uview-ui/components/u-tabs/u-tabs",
+    "u-swiper": "/components/uview-ui/components/u-swiper/u-swiper",
+    "goods-list": "/components/goods-list/goods-list",
+    "u-sticky": "/components/uview-ui/components/u-sticky/u-sticky",
+    "sort-nav": "/components/sort-nav/sort-nav",
+    "coupon-list": "/components/coupon-list/coupon-list",
+    "loading-view": "/components/loading-view/loading-view",
+    "u-tabbar": "/components/uview-ui/components/u-tabbar/u-tabbar"
+  }
+}

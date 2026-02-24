@@ -1,0 +1,89 @@
+# ================================
+# OS & Editor
+# ================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ================================
+# Environment Variables
+# ================================
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.*.example
+!.example.env
+
+# ================================
+# PHP / Composer (server/)
+# ================================
+server/vendor/
+server/runtime/
+server/*.log
+
+# ================================
+# Node.js (all JS projects)
+# ================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ================================
+# Nuxt.js (pc/)
+# ================================
+pc/.nuxt/
+pc/dist/
+pc/.output/
+
+# ================================
+# Vue CLI (kefu/)
+# ================================
+kefu/dist/
+
+# ================================
+# UniApp / HBuilderX (business/, uniapp/)
+# ================================
+business/unpackage/
+uniapp/unpackage/
+.hbuilderx/
+
+# Android signing keys (sensitive)
+*.keystore
+
+# ================================
+# Go (livestream/backend/)
+# ================================
+livestream/backend/main
+livestream/backend/*.exe
+livestream/backend/tmp/
+
+# ================================
+# React / Vite (livestream/frontend/)
+# ================================
+livestream/frontend/dist/
+
+# ================================
+# Docker logs
+# ================================
+docker/log/
+
+# ================================
+# Logs & temp files
+# ================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo

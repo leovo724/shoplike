@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "店铺信息",
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "u-sticky": "/components/uview-ui/components/u-sticky/u-sticky",
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup"
+  }
+}

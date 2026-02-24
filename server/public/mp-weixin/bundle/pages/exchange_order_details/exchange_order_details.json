@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "兑换订单详情",
+  "usingComponents": {
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "price-format": "/components/price-format/price-format",
+    "loading-view": "/components/loading-view/loading-view",
+    "order-dialog": "/components/order-dialog/order-dialog",
+    "float-tab": "/components/float-tab/float-tab"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "price-format": "/components/price-format/price-format"
+  }
+}

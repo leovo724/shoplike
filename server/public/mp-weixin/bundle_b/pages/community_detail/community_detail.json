@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "内容详情",
+  "usingComponents": {
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "product-swiper": "/components/product-swiper/product-swiper",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-loading": "/components/uview-ui/components/u-loading/u-loading",
+    "community-comment-list": "/components/community-comment-list/community-comment-list",
+    "u-action-sheet": "/components/uview-ui/components/u-action-sheet/u-action-sheet",
+    "u-modal": "/components/uview-ui/components/u-modal/u-modal",
+    "community-goods": "/components/community-goods/community-goods",
+    "community-shop": "/components/community-shop/community-shop",
+    "community-comment": "/components/community-comment/community-comment",
+    "loading-view": "/components/loading-view/loading-view"
+  }
+}

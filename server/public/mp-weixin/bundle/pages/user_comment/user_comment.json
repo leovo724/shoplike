@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "商品评价列表",
+  "usingComponents": {
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "comment-list": "/components/comment-list/comment-list"
+  }
+}

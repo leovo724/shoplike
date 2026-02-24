@@ -1,0 +1,1 @@
+<view style="padding:0 9rpx 0 30rpx;"><community-list vue-id="19b84f09-2" width="336rpx" type="waterfall" list="{{leftList}}" bind:__l="__l"></community-list></view>

@@ -1,0 +1,1 @@
+.shop-street .store-category{white-space:nowrap;padding-bottom:10rpx}.shop-street .store-category .category-item{display:inline-flex;padding:0 30rpx}.shop-street .store-category .category-item .icon-wrap{border:1px solid transparent;border-radius:50%}.shop-street .store-container{padding:0 30rpx}

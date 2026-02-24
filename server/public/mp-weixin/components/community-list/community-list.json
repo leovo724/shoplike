@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-lazy-load": "/components/uview-ui/components/u-lazy-load/u-lazy-load",
+    "u-image": "/components/uview-ui/components/u-image/u-image"
+  }
+}

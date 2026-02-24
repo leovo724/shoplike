@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "种草",
+  "usingComponents": {
+    "tabbar": "/components/tabbar/tabbar",
+    "like-header": "/pages/community/components/like-header",
+    "explore": "/pages/community/components/explore",
+    "follow": "/pages/community/components/follow"
+  }
+}

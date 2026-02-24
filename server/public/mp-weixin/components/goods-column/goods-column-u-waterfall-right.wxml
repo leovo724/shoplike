@@ -1,0 +1,1 @@
+<view style="padding:0 30rpx 0 9rpx;" class="data-v-45cf7f38"><goods-list vue-id="5262923c-4" width="336rpx" type="waterfall" list="{{rightList}}" class="data-v-45cf7f38" bind:__l="__l"></goods-list></view>

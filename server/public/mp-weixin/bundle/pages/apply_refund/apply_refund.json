@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "申请退款",
+  "usingComponents": {
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "price-format": "/components/price-format/price-format",
+    "u-input": "/components/uview-ui/components/u-input/u-input",
+    "u-upload": "/components/uview-ui/components/u-upload/u-upload",
+    "u-select": "/components/uview-ui/components/u-select/u-select"
+  }
+}

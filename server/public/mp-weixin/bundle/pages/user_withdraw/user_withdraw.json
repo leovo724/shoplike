@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "提现",
+  "usingComponents": {
+    "u-tabs": "/components/uview-ui/components/u-tabs/u-tabs",
+    "u-field": "/components/uview-ui/components/u-field/u-field",
+    "u-upload": "/components/uview-ui/components/u-upload/u-upload",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-input": "/components/uview-ui/components/u-input/u-input"
+  }
+}

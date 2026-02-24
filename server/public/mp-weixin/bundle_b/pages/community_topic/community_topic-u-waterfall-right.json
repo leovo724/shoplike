@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "community_topic-u-waterfall-left": "/bundle_b/pages/community_topic/community_topic-u-waterfall-left",
+    "community_topic-u-waterfall-right": "/bundle_b/pages/community_topic/community_topic-u-waterfall-right",
+    "u-waterfall": "/components/uview-ui/components/u-waterfall/u-waterfall",
+    "community-list": "/components/community-list/community-list",
+    "u-image": "/components/uview-ui/components/u-image/u-image"
+  }
+}

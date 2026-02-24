@@ -1,0 +1,212 @@
+[
+  {
+    "name": "category",
+    "path": "/category",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/category.vue",
+    "chunkName": "pages/category"
+  },
+  {
+    "name": "confirm_order",
+    "path": "/confirm_order",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/confirm_order.vue",
+    "chunkName": "pages/confirm_order"
+  },
+  {
+    "name": "get_coupons",
+    "path": "/get_coupons",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/get_coupons.vue",
+    "chunkName": "pages/get_coupons"
+  },
+  {
+    "name": "help_center",
+    "path": "/help_center",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/help_center/index.vue",
+    "chunkName": "pages/help_center/index"
+  },
+  {
+    "name": "news_list",
+    "path": "/news_list",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/news_list/index.vue",
+    "chunkName": "pages/news_list/index"
+  },
+  {
+    "name": "payment",
+    "path": "/payment",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/payment.vue",
+    "chunkName": "pages/payment"
+  },
+  {
+    "name": "seckill",
+    "path": "/seckill",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/seckill.vue",
+    "chunkName": "pages/seckill"
+  },
+  {
+    "name": "shop_cart",
+    "path": "/shop_cart",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/shop_cart.vue",
+    "chunkName": "pages/shop_cart"
+  },
+  {
+    "name": "shop_street",
+    "path": "/shop_street",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/shop_street.vue",
+    "chunkName": "pages/shop_street"
+  },
+  {
+    "name": "shop_street_detail",
+    "path": "/shop_street_detail",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/shop_street_detail.vue",
+    "chunkName": "pages/shop_street_detail"
+  },
+  {
+    "name": "special_area",
+    "path": "/special_area",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/special_area.vue",
+    "chunkName": "pages/special_area"
+  },
+  {
+    "name": "store_settled",
+    "path": "/store_settled",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/store_settled/index.vue",
+    "chunkName": "pages/store_settled/index"
+  },
+  {
+    "name": "account-forget_pwd",
+    "path": "/account/forget_pwd",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/account/forget_pwd.vue",
+    "chunkName": "pages/account/forget_pwd"
+  },
+  {
+    "name": "account-login",
+    "path": "/account/login",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/account/login.vue",
+    "chunkName": "pages/account/login"
+  },
+  {
+    "name": "account-register",
+    "path": "/account/register",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/account/register.vue",
+    "chunkName": "pages/account/register"
+  },
+  {
+    "name": "help_center-help_center_detail",
+    "path": "/help_center/help_center_detail",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/help_center/help_center_detail.vue",
+    "chunkName": "pages/help_center/help_center_detail"
+  },
+  {
+    "name": "news_list-news_list_detail",
+    "path": "/news_list/news_list_detail",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/news_list/news_list_detail.vue",
+    "chunkName": "pages/news_list/news_list_detail"
+  },
+  {
+    "name": "store_settled-detail",
+    "path": "/store_settled/detail",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/store_settled/detail.vue",
+    "chunkName": "pages/store_settled/detail"
+  },
+  {
+    "name": "store_settled-record",
+    "path": "/store_settled/record",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/store_settled/record.vue",
+    "chunkName": "pages/store_settled/record"
+  },
+  {
+    "name": "user-address",
+    "path": "/user/address",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/address/index.vue",
+    "chunkName": "pages/user/address/index"
+  },
+  {
+    "name": "user-after_sales",
+    "path": "/user/after_sales",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/after_sales/index.vue",
+    "chunkName": "pages/user/after_sales/index"
+  },
+  {
+    "name": "user-collection",
+    "path": "/user/collection",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/collection.vue",
+    "chunkName": "pages/user/collection"
+  },
+  {
+    "name": "user-coupons",
+    "path": "/user/coupons",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/coupons.vue",
+    "chunkName": "pages/user/coupons"
+  },
+  {
+    "name": "user-evaluation",
+    "path": "/user/evaluation",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/evaluation/index.vue",
+    "chunkName": "pages/user/evaluation/index"
+  },
+  {
+    "name": "user-order",
+    "path": "/user/order",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/order/index.vue",
+    "chunkName": "pages/user/order/index"
+  },
+  {
+    "name": "user-profile",
+    "path": "/user/profile",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/profile.vue",
+    "chunkName": "pages/user/profile"
+  },
+  {
+    "name": "user-user_wallet",
+    "path": "/user/user_wallet",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/user_wallet.vue",
+    "chunkName": "pages/user/user_wallet"
+  },
+  {
+    "name": "user-after_sales-after_sale_details",
+    "path": "/user/after_sales/after_sale_details",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/after_sales/after_sale_details.vue",
+    "chunkName": "pages/user/after_sales/after_sale_details"
+  },
+  {
+    "name": "user-after_sales-apply_result",
+    "path": "/user/after_sales/apply_result",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/after_sales/apply_result.vue",
+    "chunkName": "pages/user/after_sales/apply_result"
+  },
+  {
+    "name": "user-after_sales-apply_sale",
+    "path": "/user/after_sales/apply_sale",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/after_sales/apply_sale.vue",
+    "chunkName": "pages/user/after_sales/apply_sale"
+  },
+  {
+    "name": "user-evaluation-evaluate",
+    "path": "/user/evaluation/evaluate",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/evaluation/evaluate.vue",
+    "chunkName": "pages/user/evaluation/evaluate"
+  },
+  {
+    "name": "user-order-detail",
+    "path": "/user/order/detail",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/user/order/detail.vue",
+    "chunkName": "pages/user/order/detail"
+  },
+  {
+    "name": "goods_details-id",
+    "path": "/goods_details/:id?",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/goods_details/_id.vue",
+    "chunkName": "pages/goods_details/_id"
+  },
+  {
+    "name": "goods_list-type",
+    "path": "/goods_list/:type?",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/goods_list/_type.vue",
+    "chunkName": "pages/goods_list/_type"
+  },
+  {
+    "name": "index",
+    "path": "/",
+    "component": "/Users/likeshop002/Desktop/vue/pc/pages/index.vue",
+    "chunkName": "pages/index"
+  }
+]

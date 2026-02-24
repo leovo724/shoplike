@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lists-u-waterfall-left": "/pages/community/components/lists-u-waterfall-left",
+    "lists-u-waterfall-right": "/pages/community/components/lists-u-waterfall-right",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "u-waterfall": "/components/uview-ui/components/u-waterfall/u-waterfall",
+    "community-list": "/components/community-list/community-list"
+  }
+}

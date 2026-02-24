@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "community_search-u-waterfall-left": "/bundle_b/pages/community_search/community_search-u-waterfall-left",
+    "community_search-u-waterfall-right": "/bundle_b/pages/community_search/community_search-u-waterfall-right",
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "u-waterfall": "/components/uview-ui/components/u-waterfall/u-waterfall",
+    "community-list": "/components/community-list/community-list"
+  }
+}

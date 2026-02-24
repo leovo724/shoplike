@@ -1,0 +1,1 @@
+<view style="padding:0 30rpx 0 9rpx;"><community-list vue-id="c749eacc-3" width="336rpx" type="works" list="{{rightList}}" bind:__l="__l"></community-list></view>

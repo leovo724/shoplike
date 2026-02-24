@@ -1,0 +1,1 @@
+.integral-lists{padding-top:20rpx}.integral-lists .item{padding:18rpx 30rpx;position:relative}.integral-lists .item:not(:last-of-type){border-bottom:1px solid #e5e5e5}

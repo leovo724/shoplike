@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/cate-nav/cate-nav"],{"3d0c":function(n,t,e){},"4d9d":function(n,t,e){"use strict";e.r(t);var a=e("a6e8"),r=e.n(a);for(var i in a)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return a[n]}))}(i);t["default"]=r.a},5118:function(n,t,e){"use strict";e.d(t,"b",(function(){return r})),e.d(t,"c",(function(){return i})),e.d(t,"a",(function(){return a}));var a={uImage:function(){return e.e("components/uview-ui/components/u-image/u-image").then(e.bind(null,"2b1a"))}},r=function(){var n=this,t=n.$createElement,e=(n._self._c,n.navList.length),a=e?n.__map(n.navList,(function(t,e){var a=n.__get_orig(t),r=n.__map(t,(function(t,e){var a=n.__get_orig(t),r={path:"/pages/goods_search/goods_search",query:{id:t.id,name:t.name,type:1}};return{$orig:a,a0:r}}));return{$orig:a,l0:r}})):null,r=e?n.navList.length:null;n.$mp.data=Object.assign({},{$root:{g0:e,l1:a,g1:r}})},i=[]},a6e8:function(n,t,e){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var a=e("52fa"),r={name:"cate-nav",props:{list:{type:Array}},data:function(){return{navSwiperH:0,navList:[],currentSwiper:0}},watch:{list:{handler:function(n){n.length<=5?this.navSwiperH=200:this.navSwiperH=374,this.navList=(0,a.arraySlice)(n)},immediate:!0}},methods:{swiperChange:function(n){this.currentSwiper=n.detail.current}}};t.default=r},e57a:function(n,t,e){"use strict";e.r(t);var a=e("5118"),r=e("4d9d");for(var i in r)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return r[n]}))}(i);e("f3b9");var u=e("828b"),c=Object(u["a"])(r["default"],a["b"],a["c"],!1,null,"6cde2c30",null,!1,a["a"],void 0);t["default"]=c.exports},f3b9:function(n,t,e){"use strict";var a=e("3d0c"),r=e.n(a);r.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/cate-nav/cate-nav-create-component',
+    {
+        'components/cate-nav/cate-nav-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("e57a"))
+        })
+    },
+    [['components/cate-nav/cate-nav-create-component']]
+]);

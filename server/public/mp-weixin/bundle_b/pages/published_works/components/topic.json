@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "u-sticky": "/components/uview-ui/components/u-sticky/u-sticky",
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "u-image": "/components/uview-ui/components/u-image/u-image"
+  }
+}

@@ -1,0 +1,1 @@
+<u-tabbar data-custom-hidden="{{!(showTabbar)}}" vue-id="d01cb1fc-1" activeColor="{{tabbarStyle.st_color}}" inactiveColor="{{tabbarStyle.ust_color}}" list="{{tabbarList}}" bind:__l="__l"></u-tabbar>

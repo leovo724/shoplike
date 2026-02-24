@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "开具发票",
+  "usingComponents": {
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-radio-group": "/components/uview-ui/components/u-radio-group/u-radio-group",
+    "u-radio": "/components/uview-ui/components/u-radio/u-radio",
+    "u-input": "/components/uview-ui/components/u-input/u-input",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "u-checkbox": "/components/uview-ui/components/u-checkbox/u-checkbox"
+  }
+}

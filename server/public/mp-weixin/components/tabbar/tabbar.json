@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-tabbar": "/components/uview-ui/components/u-tabbar/u-tabbar"
+  }
+}

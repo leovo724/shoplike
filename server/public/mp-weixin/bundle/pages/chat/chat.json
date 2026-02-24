@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "",
+  "disableScroll": true,
+  "usingComponents": {
+    "u-loading": "/components/uview-ui/components/u-loading/u-loading",
+    "price-format": "/components/price-format/price-format",
+    "emoji": "/components/emoji/emoji",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-image": "/components/uview-ui/components/u-image/u-image"
+  }
+}

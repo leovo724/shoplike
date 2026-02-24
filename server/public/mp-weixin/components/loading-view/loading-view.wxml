@@ -1,0 +1,1 @@
+<view class="{{['data-v-8aba41b8','loading '+(type=='flex'?'flex':'')]}}" style="{{'background-color:'+(backgroundColor)+';'}}"><u-loading vue-id="c60dcf7c-1" mode="flower" size="{{60}}" class="data-v-8aba41b8" bind:__l="__l"></u-loading></view>

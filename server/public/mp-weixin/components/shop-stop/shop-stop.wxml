@@ -1,0 +1,1 @@
+<view class="stop_container data-v-3cf74802"><image class="img data-v-3cf74802" src="{{$root.m0}}"></image><view class="lg data-v-3cf74802">店铺暂停营业</view><view class="muted data-v-3cf74802" style="margin-top:30rpx;">您要找的店铺暂停营业中 请稍后再来</view></view>

@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "订单详情",
+  "usingComponents": {
+    "u-count-down": "/components/uview-ui/components/u-count-down/u-count-down",
+    "shop-title": "/components/shop-title/shop-title",
+    "order-goods": "/components/order-goods/order-goods",
+    "price-format": "/components/price-format/price-format",
+    "loading-view": "/components/loading-view/loading-view",
+    "order-dialog": "/components/order-dialog/order-dialog",
+    "float-tab": "/components/float-tab/float-tab",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "tki-qrcode": "/components/tki-qrcode/tki-qrcode"
+  }
+}

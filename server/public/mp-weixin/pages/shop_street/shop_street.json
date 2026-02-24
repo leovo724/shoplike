@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "店铺街",
+  "usingComponents": {
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "shop-item": "/components/shop-item/shop-item",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

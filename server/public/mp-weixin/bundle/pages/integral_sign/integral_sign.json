@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "签到",
+  "usingComponents": {
+    "u-avatar": "/components/uview-ui/components/u-avatar/u-avatar",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "积分兑换详情",
+  "usingComponents": {
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "price-format": "/components/price-format/price-format",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-parse": "/components/uview-ui/components/u-parse/u-parse",
+    "float-tab": "/components/float-tab/float-tab",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "u-number-box": "/components/uview-ui/components/u-number-box/u-number-box",
+    "loading-view": "/components/loading-view/loading-view"
+  }
+}

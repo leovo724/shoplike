@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "goods": "/bundle_b/pages/published_works/components/goods",
+    "shop": "/bundle_b/pages/published_works/components/shop"
+  }
+}

@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/community-shop/community-shop"],{"200f":function(n,t,e){},"2fb6":function(n,t,e){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var u=e("7116"),i={name:"community-shop",props:{value:{type:Boolean},communityId:{type:[String,Number],default:""}},data:function(){return{lists:[]}},computed:{show:{get:function(){return this.value},set:function(n){n&&this.initRecommendShop(),this.$emit("input",n)}}},methods:{initRecommendShop:function(){var n=this;(0,u.getCommunityShopLists)({id:this.communityId}).then((function(t){n.lists=t.data}))}}};t.default=i},"34f8":function(n,t,e){"use strict";var u=e("200f"),i=e.n(u);i.a},"392a":function(n,t,e){"use strict";e.d(t,"b",(function(){return i})),e.d(t,"c",(function(){return o})),e.d(t,"a",(function(){return u}));var u={uPopup:function(){return e.e("components/uview-ui/components/u-popup/u-popup").then(e.bind(null,"310f"))},uImage:function(){return e.e("components/uview-ui/components/u-image/u-image").then(e.bind(null,"2b1a"))}},i=function(){var n=this.$createElement;this._self._c},o=[]},da1d:function(n,t,e){"use strict";e.r(t);var u=e("2fb6"),i=e.n(u);for(var o in u)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return u[n]}))}(o);t["default"]=i.a},e151:function(n,t,e){"use strict";e.r(t);var u=e("392a"),i=e("da1d");for(var o in i)["default"].indexOf(o)<0&&function(n){e.d(t,n,(function(){return i[n]}))}(o);e("34f8");var c=e("828b"),a=Object(c["a"])(i["default"],u["b"],u["c"],!1,null,"094262ce",null,!1,u["a"],void 0);t["default"]=a.exports}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/community-shop/community-shop-create-component',
+    {
+        'components/community-shop/community-shop-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("e151"))
+        })
+    },
+    [['components/community-shop/community-shop-create-component']]
+]);

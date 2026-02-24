@@ -1,0 +1,16 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "bubble-tips": "/components/bubble-tips/bubble-tips",
+    "u-tag": "/components/uview-ui/components/u-tag/u-tag",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "live-item": "/components/live-item/live-item",
+    "home-seckill": "/components/home-seckill/home-seckill",
+    "shop-recommend": "/components/shop-recommend/shop-recommend",
+    "active-area": "/components/active-area/active-area",
+    "community-recommend": "/components/community-recommend/community-recommend",
+    "shop-item": "/components/shop-item/shop-item"
+  }
+}

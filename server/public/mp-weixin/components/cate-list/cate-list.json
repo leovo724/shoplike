@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "cate-nav": "/components/cate-nav/cate-nav",
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "sort-nav": "/components/sort-nav/sort-nav",
+    "goods-list": "/components/goods-list/goods-list"
+  },
+  "component": true
+}

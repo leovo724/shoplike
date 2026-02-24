@@ -1,0 +1,18 @@
+{
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "u-sticky": "/components/uview-ui/components/u-sticky/u-sticky",
+    "u-navbar": "/components/uview-ui/components/u-navbar/u-navbar",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "u-tabs": "/components/uview-ui/components/u-tabs/u-tabs",
+    "index-home": "/components/index-home/index-home",
+    "goods-column": "/components/goods-column/goods-column",
+    "cate-home": "/components/cate-home/cate-home",
+    "privacy-popup": "/components/privacy-popup/privacy-popup",
+    "tabbar": "/components/tabbar/tabbar",
+    "u-no-network": "/components/uview-ui/components/u-no-network/u-no-network"
+  }
+}

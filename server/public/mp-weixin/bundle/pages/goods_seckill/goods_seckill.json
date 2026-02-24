@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "限时秒杀",
+  "usingComponents": {
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "price-format": "/components/price-format/price-format"
+  }
+}

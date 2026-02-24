@@ -1,0 +1,1 @@
+page{background-color:#fff}.topic .header{padding:40rpx 40rpx 30rpx 30rpx;border-top:1px solid #f6f6f6;border-bottom:1px solid #f6f6f6}.topic .header image{width:42rpx;height:42rpx}.topic .menu{padding:0 30rpx}.topic .menu--item{margin:20rpx 0;font-size:28rpx;color:#999;margin-right:50rpx}.topic .menu .active{color:#ff2c3c;font-weight:500}

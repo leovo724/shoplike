@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "帮助中心",
+  "usingComponents": {
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "u-image": "/components/uview-ui/components/u-image/u-image"
+  }
+}

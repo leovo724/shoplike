@@ -1,0 +1,58 @@
+const API_BASE = '/api/livestream';
+
+export interface CreateStreamResponse {
+  roomName: string;
+  token: string;
+  wsUrl: string;
+}
+
+export interface JoinStreamResponse {
+  token: string;
+  wsUrl: string;
+}
+
+export async function createStream(merchantId: string): Promise<CreateStreamResponse> {
+  const res = await fetch(`${API_BASE}/create`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ merchantId }),
+  });
+  if (!res.ok) throw new Error('Failed to create stream');
+  return res.json() as Promise<CreateStreamResponse>;
+}
+
+export async function joinStream(roomId: string, username: string): Promise<JoinStreamResponse> {
+  const res = await fetch(`${API_BASE}/join`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ roomId, username }),
+  });
+  if (!res.ok) {
+    if (res.status === 403) throw new Error('You are blocked from this stream');
+    throw new Error('Failed to join stream');
+  }
+  return res.json() as Promise<JoinStreamResponse>;
+}
+
+export async function endStream(roomId: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/${roomId}/end`, { method: 'POST' });
+  if (!res.ok) throw new Error('Failed to end stream');
+}
+
+export async function kickParticipant(roomId: string, identity: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/${roomId}/kick`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identity }),
+  });
+  if (!res.ok) throw new Error('Failed to kick participant');
+}
+
+export async function blockParticipant(roomId: string, identity: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/${roomId}/block`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identity }),
+  });
+  if (!res.ok) throw new Error('Failed to block participant');
+}

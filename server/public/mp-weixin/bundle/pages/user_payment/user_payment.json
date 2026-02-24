@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "用户充值",
+  "usingComponents": {
+    "price-format": "/components/price-format/price-format",
+    "u-popup": "/components/uview-ui/components/u-popup/u-popup",
+    "loading-view": "/components/loading-view/loading-view",
+    "float-tab": "/components/float-tab/float-tab"
+  }
+}

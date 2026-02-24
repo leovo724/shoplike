@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-search": "/components/uview-ui/components/u-search/u-search",
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "lists": "/pages/community/components/lists"
+  }
+}

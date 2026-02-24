@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/community-goods/community-goods"],{1269:function(n,t,e){},"14b4":function(n,t,e){"use strict";e.d(t,"b",(function(){return o})),e.d(t,"c",(function(){return i})),e.d(t,"a",(function(){return u}));var u={uPopup:function(){return e.e("components/uview-ui/components/u-popup/u-popup").then(e.bind(null,"310f"))},uImage:function(){return e.e("components/uview-ui/components/u-image/u-image").then(e.bind(null,"2b1a"))}},o=function(){var n=this.$createElement;this._self._c},i=[]},"6c13":function(n,t,e){"use strict";e.r(t);var u=e("14b4"),o=e("983d");for(var i in o)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return o[n]}))}(i);e("ecd0");var c=e("828b"),r=Object(c["a"])(o["default"],u["b"],u["c"],!1,null,"604168ee",null,!1,u["a"],void 0);t["default"]=r.exports},"983d":function(n,t,e){"use strict";e.r(t);var u=e("f8fd"),o=e.n(u);for(var i in u)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return u[n]}))}(i);t["default"]=o.a},ecd0:function(n,t,e){"use strict";var u=e("1269"),o=e.n(u);o.a},f8fd:function(n,t,e){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var u=e("7116"),o={name:"community-goods",props:{value:{type:Boolean},communityId:{type:[String,Number],default:""}},data:function(){return{lists:[]}},computed:{show:{get:function(){return this.value},set:function(n){n&&this.initRecommendGoods(),this.$emit("input",n)}}},methods:{initRecommendGoods:function(){var n=this;(0,u.getCommunityGoodsLists)({id:this.communityId}).then((function(t){n.lists=t.data}))}}};t.default=o}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/community-goods/community-goods-create-component',
+    {
+        'components/community-goods/community-goods-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("6c13"))
+        })
+    },
+    [['components/community-goods/community-goods-create-component']]
+]);

@@ -1,0 +1,1 @@
+.message-center .message-item:not(:last-of-type){border-bottom:1px solid #e5e5e5}.message-center .message-item .item-cell{padding:30rpx 20rpx}.message-center .message-item .item-cell .item-desc{width:610rpx}

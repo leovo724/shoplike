@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "成长值",
+  "usingComponents": {
+    "record-cell": "/components/record-cell/record-cell"
+  }
+}

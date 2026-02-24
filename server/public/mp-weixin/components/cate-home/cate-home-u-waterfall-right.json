@@ -1,0 +1,12 @@
+{
+  "component": true,
+  "usingComponents": {
+    "cate-home-u-waterfall-left": "/components/cate-home/cate-home-u-waterfall-left",
+    "cate-home-u-waterfall-right": "/components/cate-home/cate-home-u-waterfall-right",
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "cate-nav": "/components/cate-nav/cate-nav",
+    "active-area": "/components/active-area/active-area",
+    "u-waterfall": "/components/uview-ui/components/u-waterfall/u-waterfall",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

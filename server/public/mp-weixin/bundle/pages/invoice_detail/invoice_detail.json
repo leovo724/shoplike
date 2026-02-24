@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发票详情",
+  "usingComponents": {
+    "shop-title": "/components/shop-title/shop-title",
+    "order-goods": "/components/order-goods/order-goods"
+  }
+}

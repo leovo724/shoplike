@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mescroll-uni": "/components/mescroll-uni/mescroll-uni",
+    "order-goods": "/components/order-goods/order-goods",
+    "price-format": "/components/price-format/price-format"
+  }
+}

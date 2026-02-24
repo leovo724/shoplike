@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "ad-swipers": "/components/ad-swipers/ad-swipers",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-image": "/components/uview-ui/components/u-image/u-image",
+    "sort-nav": "/components/sort-nav/sort-nav",
+    "price-format": "/components/price-format/price-format",
+    "loading-footer": "/components/loading-footer/loading-footer"
+  },
+  "component": true
+}

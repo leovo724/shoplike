@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "商家入驻",
+  "usingComponents": {
+    "u-field": "/components/uview-ui/components/u-field/u-field",
+    "u-icon": "/components/uview-ui/components/u-icon/u-icon",
+    "u-verification-code": "/components/uview-ui/components/u-verification-code/u-verification-code",
+    "u-upload": "/components/uview-ui/components/u-upload/u-upload",
+    "u-checkbox": "/components/uview-ui/components/u-checkbox/u-checkbox",
+    "u-select": "/components/uview-ui/components/u-select/u-select"
+  }
+}

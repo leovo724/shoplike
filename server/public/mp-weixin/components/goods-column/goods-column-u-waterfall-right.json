@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "goods-column-u-waterfall-left": "/components/goods-column/goods-column-u-waterfall-left",
+    "goods-column-u-waterfall-right": "/components/goods-column/goods-column-u-waterfall-right",
+    "u-waterfall": "/components/uview-ui/components/u-waterfall/u-waterfall",
+    "goods-list": "/components/goods-list/goods-list"
+  }
+}

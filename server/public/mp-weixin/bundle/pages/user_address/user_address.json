@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "收货地址",
+  "usingComponents": {
+    "u-radio-group": "/components/uview-ui/components/u-radio-group/u-radio-group",
+    "u-radio": "/components/uview-ui/components/u-radio/u-radio",
+    "u-modal": "/components/uview-ui/components/u-modal/u-modal"
+  }
+}

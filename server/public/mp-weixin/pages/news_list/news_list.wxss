@@ -1,0 +1,1 @@
+.news-list .main .article-list{padding-top:20rpx}.news-list .main .article-list .article-item{padding:20rpx;align-items:flex-start}.news-list .main .article-list .article-item:not(:last-of-type){border-bottom:1px solid #e5e5e5}

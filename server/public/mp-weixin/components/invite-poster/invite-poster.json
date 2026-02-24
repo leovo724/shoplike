@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "l-painter": "/components/lime-painter/components/l-painter/l-painter",
+    "l-painter-image": "/components/lime-painter/components/l-painter-image/l-painter-image",
+    "l-painter-text": "/components/lime-painter/components/l-painter-text/l-painter-text",
+    "l-painter-view": "/components/lime-painter/components/l-painter-view/l-painter-view",
+    "l-painter-qrcode": "/components/lime-painter/components/l-painter-qrcode/l-painter-qrcode"
+  }
+}

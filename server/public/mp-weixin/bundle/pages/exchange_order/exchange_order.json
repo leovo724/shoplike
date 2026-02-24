@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "兑换订单",
+  "usingComponents": {
+    "tabs": "/components/tabs/tabs",
+    "tab": "/components/tab/tab",
+    "exchange-order-list": "/components/exchange-order-list/exchange-order-list",
+    "float-tab": "/components/float-tab/float-tab"
+  }
+}
