@@ -11,14 +11,29 @@ export interface JoinStreamResponse {
   wsUrl: string;
 }
 
-export async function createStream(merchantId: string): Promise<CreateStreamResponse> {
+export async function createStream(merchantId: string, title?: string, signal?: AbortSignal): Promise<CreateStreamResponse> {
   const res = await fetch(`${API_BASE}/create`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ merchantId }),
+    body: JSON.stringify({ merchantId, title: title ?? '' }),
+    signal,
   });
   if (!res.ok) throw new Error('Failed to create stream');
   return res.json() as Promise<CreateStreamResponse>;
+}
+
+export interface ActiveStream {
+  roomName: string;
+  merchantId: string;
+  title: string;
+  startTime: number;
+  viewerCount: number;
+}
+
+export async function getActiveStreams(): Promise<ActiveStream[]> {
+  const res = await fetch(`${API_BASE}/list`);
+  if (!res.ok) throw new Error('Failed to fetch streams');
+  return res.json() as Promise<ActiveStream[]>;
 }
 
 export async function joinStream(roomId: string, username: string): Promise<JoinStreamResponse> {

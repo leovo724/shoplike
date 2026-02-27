@@ -48,6 +48,8 @@ class Index extends ShopBase
             'admin_name' => $this->shop['name'],//管理员名称
             'shop_name' => $this->shop_name,//门店名称
             'role_name' => (new ShopRole())->getRoleName($this->shop['role_id']), // 角色名称
+            'livestream_url' => env('LIVESTREAM_URL', 'http://localhost:3000'),
+            'shop_id' => $this->shop_id,
         ]);
     }
 

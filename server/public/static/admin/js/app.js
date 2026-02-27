@@ -189,7 +189,7 @@ layui.use(["form", "element"], function () {
                 $(APP_BODY).find(".lay-tabsbody-item").removeClass("layui-show");
                 $(APP_BODY).append([
                     '<div lay-id="' + menus_id + '" class="lay-tabsbody-item layui-show">'
-                    , '<iframe src="' + url + '" class="lay-iframe"></iframe>'
+                    , '<iframe src="' + url + '" class="lay-iframe" allow="camera; microphone; display-capture"></iframe>'
                     , '</div>'
                 ].join(''));
             }, 10);

@@ -3,7 +3,9 @@ package handlers
 import (
 	"context"
 	"crypto/rand"
+	"database/sql"
 	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -19,23 +21,26 @@ type RoomHandler struct {
 	roomClient *lksdk.RoomServiceClient
 	cfg        *config.Config
 	blockList  *models.BlockList
+	db         *sql.DB
 }
 
-func NewRoomHandler(cfg *config.Config, blockList *models.BlockList) *RoomHandler {
+func NewRoomHandler(cfg *config.Config, blockList *models.BlockList, db *sql.DB) *RoomHandler {
 	roomClient := lksdk.NewRoomServiceClient(cfg.LiveKitHost, cfg.LiveKitAPIKey, cfg.LiveKitAPISecret)
 	return &RoomHandler{
 		roomClient: roomClient,
 		cfg:        cfg,
 		blockList:  blockList,
+		db:         db,
 	}
 }
 
 // POST /api/livestream/create
-// Body: { "merchantId": "..." }
+// Body: { "merchantId": "...", "title": "..." }
 // Returns: { "roomName", "token", "wsUrl" }
 func (h *RoomHandler) CreateStream(c *gin.Context) {
 	var req struct {
 		MerchantID string `json:"merchantId" binding:"required"`
+		Title      string `json:"title"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "merchantId is required"})
@@ -52,6 +57,12 @@ func (h *RoomHandler) CreateStream(c *gin.Context) {
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to create room"})
 		return
+	}
+
+	if h.db != nil {
+		if err := models.SaveStream(h.db, roomName, req.MerchantID, req.Title); err != nil {
+			log.Printf("failed to save stream session: %v", err)
+		}
 	}
 
 	token, err := generateBroadcasterToken(h.cfg.LiveKitAPIKey, h.cfg.LiveKitAPISecret, roomName, req.MerchantID)
@@ -79,6 +90,12 @@ func (h *RoomHandler) EndStream(c *gin.Context) {
 		return
 	}
 
+	if h.db != nil {
+		if err := models.MarkStreamEnded(h.db, roomId); err != nil {
+			log.Printf("failed to mark stream ended: %v", err)
+		}
+	}
+
 	h.blockList.Clear(roomId)
 
 	c.JSON(http.StatusOK, gin.H{"message": "stream ended"})
@@ -100,6 +117,48 @@ func (h *RoomHandler) GetRoomInfo(c *gin.Context) {
 		"roomName":         roomId,
 		"participantCount": len(resp.Participants),
 	})
+}
+
+// GET /api/livestream/list
+func (h *RoomHandler) ListStreams(c *gin.Context) {
+	if h.db == nil {
+		c.JSON(http.StatusOK, []gin.H{})
+		return
+	}
+
+	streams, err := models.ListActiveStreams(h.db)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list streams"})
+		return
+	}
+
+	type streamWithViewers struct {
+		RoomName    string `json:"roomName"`
+		MerchantID  string `json:"merchantId"`
+		Title       string `json:"title"`
+		StartTime   int64  `json:"startTime"`
+		ViewerCount int    `json:"viewerCount"`
+	}
+
+	result := make([]streamWithViewers, 0, len(streams))
+	for _, s := range streams {
+		viewerCount := 0
+		resp, err := h.roomClient.ListParticipants(context.Background(), &livekit.ListParticipantsRequest{
+			Room: s.RoomName,
+		})
+		if err == nil {
+			viewerCount = len(resp.Participants)
+		}
+		result = append(result, streamWithViewers{
+			RoomName:    s.RoomName,
+			MerchantID:  s.MerchantID,
+			Title:       s.Title,
+			StartTime:   s.StartTime,
+			ViewerCount: viewerCount,
+		})
+	}
+
+	c.JSON(http.StatusOK, result)
 }
 
 func generateRoomName() string {

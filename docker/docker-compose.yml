@@ -109,3 +109,58 @@ services:
     working_dir: /web
     ports:
       - "8080:8080"
+
+  # ---------------------------------------------------------------------------
+  # Livestream — Go backend
+  # Dev-friendly: source is mounted as a volume; restart the container to pick
+  # up code changes (docker compose restart livestream-backend).
+  # Host port 8081 → container port 8080 (avoids clash with the node service).
+  # ---------------------------------------------------------------------------
+  livestream-backend:
+    container_name: likeshop-livestream-backend
+    image: golang:1.24-alpine
+    restart: always
+    working_dir: /app
+    volumes:
+      - ../livestream/backend:/app
+      - go-modules:/root/go/pkg/mod   # cache modules across restarts
+    env_file:
+      - ../livestream/backend/.env    # LIVEKIT_*, PORT, LIVESTREAM_SECRET
+    environment:
+      # Override PHP_AUTH_URL so the Go container reaches nginx by container name.
+      - PHP_AUTH_URL=http://likeshop-nginx/shop/livestream/verify
+    networks:
+      - likeshop
+    ports:
+      - "8081:8080"
+    command: go run .
+    depends_on:
+      - nginx
+      - mysql
+
+  # ---------------------------------------------------------------------------
+  # Livestream — Vite frontend (React/TypeScript)
+  # Live-reload via Vite HMR; BACKEND_URL routes /api proxy to the Go container.
+  # ---------------------------------------------------------------------------
+  livestream-frontend:
+    container_name: likeshop-livestream-frontend
+    image: node:20-alpine
+    restart: always
+    working_dir: /app
+    volumes:
+      - ../livestream/frontend:/app
+      - livestream-node-modules:/app/node_modules  # cache node_modules
+    environment:
+      - BACKEND_URL=http://likeshop-livestream-backend:8080
+      - SHOP_URL=http://likeshop-nginx
+    networks:
+      - likeshop
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - livestream-backend
+
+volumes:
+  go-modules:
+  livestream-node-modules:
