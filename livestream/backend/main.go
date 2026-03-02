@@ -43,6 +43,7 @@ func main() {
 	open := api.Group("")
 	open.POST("/join", participantHandler.JoinStream)
 	open.GET("/list", roomHandler.ListStreams)
+	open.GET("/:roomId/status", roomHandler.GetStreamStatus)
 	open.GET("/:roomId/info", roomHandler.GetRoomInfo)
 
 	// Merchant-only routes — require a valid PHP shop admin session.

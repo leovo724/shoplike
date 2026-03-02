@@ -2,6 +2,9 @@ package db
 
 import (
 	"database/sql"
+	"log"
+
+	"github.com/go-sql-driver/mysql"
 	_ "github.com/go-sql-driver/mysql"
 )
 
@@ -29,5 +32,19 @@ func migrate(d *sql.DB) error {
 		UNIQUE KEY uk_room_name (room_name),
 		KEY idx_status (status)
 	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
-	return err
+	if err != nil {
+		return err
+	}
+	addColumnIfNotExists(d, `ALTER TABLE ls_livestream_sessions ADD COLUMN source VARCHAR(32) NOT NULL DEFAULT 'livekit'`)
+	addColumnIfNotExists(d, `ALTER TABLE ls_livestream_sessions ADD COLUMN stream_url VARCHAR(512) NOT NULL DEFAULT ''`)
+	return nil
+}
+
+func addColumnIfNotExists(d *sql.DB, query string) {
+	if _, err := d.Exec(query); err != nil {
+		if me, ok := err.(*mysql.MySQLError); ok && me.Number == 1060 {
+			return // column already exists — safe to ignore
+		}
+		log.Printf("migration warning: %v", err)
+	}
 }

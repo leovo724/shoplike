@@ -11,7 +11,7 @@ import {
 import '@livekit/components-styles';
 import { Track, RoomEvent, DisconnectReason } from 'livekit-client';
 
-import { joinStream, type JoinStreamResponse } from '../api/livestream';
+import { joinStream, getStreamStatus, type JoinStreamResponse } from '../api/livestream';
 import CommentFeed from '../components/CommentFeed';
 import CommentInput from '../components/CommentInput';
 import useChat from '../hooks/useChat';
@@ -29,12 +29,14 @@ interface Product {
 
 interface ViewerControlsProps {
   username: string;
+  roomId: string;
 }
 
-const ViewerControls = ({ username }: ViewerControlsProps) => {
+const ViewerControls = ({ username, roomId }: ViewerControlsProps) => {
   const room = useRoomContext();
   const navigate = useNavigate();
   const [wasKicked, setWasKicked] = useState(false);
+  const [streamEnded, setStreamEnded] = useState(false);
   const [featuredProduct, setFeaturedProduct] = useState<Product | null>(null);
   const { messages, sendMessage } = useChat(username);
 
@@ -53,6 +55,8 @@ const ViewerControls = ({ username }: ViewerControlsProps) => {
     const handleDisconnected = (_reason?: DisconnectReason) => {
       if (_reason === DisconnectReason.PARTICIPANT_REMOVED) {
         setWasKicked(true);
+      } else if (_reason === DisconnectReason.ROOM_DELETED) {
+        setStreamEnded(true);
       }
     };
 
@@ -61,6 +65,17 @@ const ViewerControls = ({ username }: ViewerControlsProps) => {
       room.off(RoomEvent.Disconnected, handleDisconnected);
     };
   }, [room]);
+
+  // Background status poll every 10s as a safety net
+  useEffect(() => {
+    const poll = () => {
+      getStreamStatus(roomId).then((s) => {
+        if (s.status === 'ended') setStreamEnded(true);
+      }).catch(() => { /* ignore network errors */ });
+    };
+    const id = setInterval(poll, 10000);
+    return () => clearInterval(id);
+  }, [roomId]);
 
   const handleExit = async () => {
     await room.disconnect();
@@ -81,6 +96,79 @@ const ViewerControls = ({ username }: ViewerControlsProps) => {
       >
         <h2>You have been removed from this stream.</h2>
         <button onClick={() => navigate('/')}>Go Home</button>
+      </div>
+    );
+  }
+
+  if (streamEnded) {
+    return (
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(0,0,0,0.85)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '20px',
+          zIndex: 100,
+        }}
+      >
+        <div
+          style={{
+            background: '#1c1c1c',
+            borderRadius: '20px',
+            padding: '40px 32px',
+            maxWidth: '380px',
+            width: '90vw',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '16px',
+            textAlign: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '50%',
+              background: '#2a2a2a',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#888" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+          </div>
+          <span style={{ color: '#fff', fontSize: '20px', fontWeight: 700 }}>
+            This stream has ended.
+          </span>
+          <span style={{ color: '#999', fontSize: '14px', lineHeight: 1.6 }}>
+            Thank you for watching.
+          </span>
+          <button
+            onClick={() => navigate('/')}
+            style={{
+              background: '#fff',
+              color: '#111',
+              border: 'none',
+              borderRadius: '12px',
+              padding: '13px 32px',
+              fontSize: '15px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              width: '100%',
+              marginTop: '8px',
+            }}
+          >
+            Go Home
+          </button>
+        </div>
       </div>
     );
   }
@@ -218,9 +306,25 @@ interface JoinFormProps {
 }
 
 const JoinForm = ({ roomId, onJoin }: JoinFormProps) => {
+  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [statusLoading, setStatusLoading] = useState(true);
+  const [streamEnded, setStreamEnded] = useState(false);
+
+  useEffect(() => {
+    getStreamStatus(roomId)
+      .then((s) => {
+        if (s.status === 'ended') {
+          setStreamEnded(true);
+        } else if (s.source !== 'livekit' && s.streamUrl) {
+          window.location.href = s.streamUrl;
+        }
+      })
+      .catch(() => { /* proceed normally if status check fails */ })
+      .finally(() => setStatusLoading(false));
+  }, [roomId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -235,6 +339,58 @@ const JoinForm = ({ roomId, onJoin }: JoinFormProps) => {
       setLoading(false);
     }
   };
+
+  if (statusLoading) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          color: '#888',
+          fontSize: '15px',
+        }}
+      >
+        Loading...
+      </div>
+    );
+  }
+
+  if (streamEnded) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          gap: '16px',
+          textAlign: 'center',
+          padding: '24px',
+        }}
+      >
+        <h2 style={{ margin: 0, color: '#111' }}>This stream has ended.</h2>
+        <p style={{ margin: 0, color: '#888' }}>The broadcast is no longer available.</p>
+        <button
+          onClick={() => navigate('/')}
+          style={{
+            padding: '12px 28px',
+            background: '#111',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '50px',
+            fontSize: '15px',
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          Go Home
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -291,7 +447,7 @@ const ViewerPage = () => {
       token={joinInfo.response.token}
       // No audio/video props — viewer does not publish
     >
-      <ViewerControls username={joinInfo.username} />
+      <ViewerControls username={joinInfo.username} roomId={roomId} />
     </LiveKitRoom>
   );
 };

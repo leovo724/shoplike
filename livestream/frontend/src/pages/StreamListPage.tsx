@@ -102,17 +102,34 @@ const StreamListPage = () => {
                     width: '48px',
                     height: '48px',
                     borderRadius: '12px',
-                    background: '#ededf8',
+                    background: stream.source === 'youtube' ? '#fee2e2'
+                      : stream.source === 'twitch' ? '#ededf8'
+                      : stream.source === 'facebook' ? '#dbeafe'
+                      : stream.source === 'other' ? '#f3f4f6'
+                      : '#ededf8',
                     flexShrink: 0,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    <path d="M15 10.5L19.553 7.724A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 13.5V10.5z" fill="#5b5fc7"/>
-                    <rect x="3" y="7" width="13" height="10" rx="2" fill="#5b5fc7"/>
-                  </svg>
+                  {stream.source === 'youtube' ? (
+                    <span style={{ color: '#dc2626', fontWeight: 700, fontSize: '13px' }}>YT</span>
+                  ) : stream.source === 'twitch' ? (
+                    <span style={{ color: '#7c3aed', fontWeight: 700, fontSize: '13px' }}>TW</span>
+                  ) : stream.source === 'facebook' ? (
+                    <span style={{ color: '#1d4ed8', fontWeight: 700, fontSize: '13px' }}>FB</span>
+                  ) : stream.source === 'other' ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                  ) : (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M15 10.5L19.553 7.724A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 13.5V10.5z" fill="#5b5fc7"/>
+                      <rect x="3" y="7" width="13" height="10" rx="2" fill="#5b5fc7"/>
+                    </svg>
+                  )}
                 </div>
 
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -165,7 +182,13 @@ const StreamListPage = () => {
                 </div>
 
                 <button
-                  onClick={() => navigate(`/watch/${stream.roomName}`)}
+                  onClick={() => {
+                    if (stream.source !== 'livekit' && stream.streamUrl) {
+                      window.open(stream.streamUrl, '_blank');
+                    } else {
+                      navigate(`/watch/${stream.roomName}`);
+                    }
+                  }}
                   style={{
                     padding: '10px 20px',
                     background: '#111',

@@ -14,6 +14,8 @@ import { Track } from "livekit-client";
 import {
   createStream,
   endStream,
+  kickParticipant,
+  blockParticipant,
   type CreateStreamResponse,
 } from "../api/livestream";
 import { getShopProducts, type ShopProduct } from "../api/shop";
@@ -131,6 +133,22 @@ const ChatIcon = () => (
     strokeWidth="2"
   >
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </svg>
+);
+
+const PeopleIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
   </svg>
 );
 
@@ -404,6 +422,8 @@ const BroadcasterControls = ({
   const [recentJoin, setRecentJoin] = useState<string | null>(null);
   const [showShop, setShowShop] = useState(false);
   const [showChat, setShowChat] = useState(true);
+  const [showViewers, setShowViewers] = useState(false);
+  const [participantActions, setParticipantActions] = useState<Record<string, "kicking" | "blocking">>({});
   const [pinnedProduct, setPinnedProduct] = useState<ShopProduct | null>(null);
   const [showPinnedCard, setShowPinnedCard] = useState(false);
   const [products, setProducts] = useState<ShopProduct[]>([]);
@@ -475,6 +495,34 @@ const BroadcasterControls = ({
     setPinnedProduct(null);
     setShowPinnedCard(false);
   };
+
+  const handleKick = async (identity: string) => {
+    setParticipantActions((prev) => ({ ...prev, [identity]: "kicking" }));
+    try {
+      await kickParticipant(roomName, identity);
+    } finally {
+      setParticipantActions((prev) => {
+        const next = { ...prev };
+        delete next[identity];
+        return next;
+      });
+    }
+  };
+
+  const handleBlock = async (identity: string) => {
+    setParticipantActions((prev) => ({ ...prev, [identity]: "blocking" }));
+    try {
+      await blockParticipant(roomName, identity);
+    } finally {
+      setParticipantActions((prev) => {
+        const next = { ...prev };
+        delete next[identity];
+        return next;
+      });
+    }
+  };
+
+  const streamEndedRef = useRef(false);
   const recentJoinTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const chatBottomRef = useRef<HTMLDivElement>(null);
 
@@ -528,11 +576,38 @@ const BroadcasterControls = ({
   };
 
   const confirmEndStream = async () => {
+    streamEndedRef.current = true;
     const summary = { duration: elapsed, peakViewers: peakViewers.current };
     await endStream(roomName);
     await room.disconnect();
     onStreamEnd(summary);
   };
+
+  // Warn before tab close / reload and end the stream if the user leaves
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      // returnValue is required for Chrome/Edge to show the dialog
+      e.returnValue = '';
+    };
+
+    const handlePageHide = () => {
+      if (!streamEndedRef.current) {
+        // keepalive ensures the request survives page teardown
+        void fetch(`/api/livestream/${roomName}/end`, {
+          method: 'POST',
+          keepalive: true,
+        });
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('pagehide', handlePageHide);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, [roomName]);
 
   // Auto-scroll comment feed to latest message
   useEffect(() => {
@@ -755,7 +830,7 @@ const BroadcasterControls = ({
           }}
         >
           <button
-            onClick={() => setShowShop((s) => !s)}
+            onClick={() => { setShowShop((s) => !s); setShowViewers(false); }}
             title="Shop"
             style={{
               width: "48px",
@@ -789,6 +864,24 @@ const BroadcasterControls = ({
             }}
           >
             <ChatIcon />
+          </button>
+          <button
+            onClick={() => { setShowViewers((s) => !s); setShowShop(false); }}
+            title="Viewers"
+            style={{
+              width: "48px",
+              height: "48px",
+              borderRadius: "50%",
+              border: "none",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: showViewers ? "#6c63ff" : "rgba(40,40,40,0.85)",
+              color: "#fff",
+            }}
+          >
+            <PeopleIcon />
           </button>
         </div>
 
@@ -933,6 +1026,140 @@ const BroadcasterControls = ({
                 <span style={{ color: "#666", fontSize: "12px", textAlign: "center", padding: "4px 0" }}>
                   Loading more…
                 </span>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ── Viewers panel ── */}
+        {showViewers && (
+          <div
+            style={{
+              position: "absolute",
+              right: "80px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: "280px",
+              background: "rgba(28,28,28,0.95)",
+              borderRadius: "16px",
+              padding: "16px",
+              zIndex: 10,
+            }}
+          >
+            <span
+              style={{
+                color: "#999",
+                fontSize: "11px",
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}
+            >
+              Viewers ({viewerCount})
+            </span>
+            <div
+              style={{
+                borderTop: "1px solid rgba(255,255,255,0.1)",
+                margin: "10px 0",
+              }}
+            />
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                maxHeight: "320px",
+                overflowY: "auto",
+              }}
+            >
+              {participants.filter((p) => !p.isLocal).length === 0 ? (
+                <span style={{ color: "#666", fontSize: "13px", padding: "8px 0" }}>
+                  No viewers yet.
+                </span>
+              ) : (
+                participants
+                  .filter((p) => !p.isLocal)
+                  .map((p) => {
+                    const action = participantActions[p.identity];
+                    return (
+                      <div
+                        key={p.identity}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          padding: "6px 4px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            borderRadius: "50%",
+                            background: avatarColors[p.identity.charCodeAt(0) % avatarColors.length],
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            color: "#fff",
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            flexShrink: 0,
+                          }}
+                        >
+                          {initials(p.identity)}
+                        </div>
+                        <span
+                          style={{
+                            color: "#fff",
+                            fontSize: "13px",
+                            fontWeight: 600,
+                            flex: 1,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {p.identity}
+                        </span>
+                        <button
+                          onClick={() => void handleKick(p.identity)}
+                          disabled={!!action}
+                          style={{
+                            background: "rgba(251,146,60,0.15)",
+                            color: "#fb923c",
+                            border: "none",
+                            borderRadius: "6px",
+                            padding: "4px 10px",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            cursor: action ? "not-allowed" : "pointer",
+                            opacity: action ? 0.5 : 1,
+                            flexShrink: 0,
+                          }}
+                        >
+                          {action === "kicking" ? "…" : "Kick"}
+                        </button>
+                        <button
+                          onClick={() => void handleBlock(p.identity)}
+                          disabled={!!action}
+                          style={{
+                            background: "rgba(229,62,62,0.15)",
+                            color: "#fc8181",
+                            border: "none",
+                            borderRadius: "6px",
+                            padding: "4px 10px",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                            cursor: action ? "not-allowed" : "pointer",
+                            opacity: action ? 0.5 : 1,
+                            flexShrink: 0,
+                          }}
+                        >
+                          {action === "blocking" ? "…" : "Block"}
+                        </button>
+                      </div>
+                    );
+                  })
               )}
             </div>
           </div>
@@ -1131,16 +1358,18 @@ const BroadcasterControls = ({
 // ─── Setup card (shown before going live) ──────────────────────────────────────
 
 interface SetupCardProps {
-  onGoLive: (title: string) => void;
+  onGoLive: (title: string, source: string, streamUrl: string) => void;
   isLoading: boolean;
 }
 
 const SetupCard = ({ onGoLive, isLoading }: SetupCardProps) => {
   const [title, setTitle] = useState("");
+  const [source, setSource] = useState("livekit");
+  const [streamUrl, setStreamUrl] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onGoLive(title.trim());
+    onGoLive(title.trim(), source, streamUrl.trim());
   };
 
   return (
@@ -1227,6 +1456,49 @@ const SetupCard = ({ onGoLive, isLoading }: SetupCardProps) => {
               color: "#111",
             }}
           />
+          <select
+            value={source}
+            onChange={(e) => { setSource(e.target.value); setStreamUrl(""); }}
+            style={{
+              width: "100%",
+              padding: "13px 16px",
+              fontSize: "15px",
+              border: "1.5px solid #e0e0e0",
+              borderRadius: "12px",
+              outline: "none",
+              boxSizing: "border-box",
+              fontFamily: "inherit",
+              color: "#111",
+              background: "#fff",
+              cursor: "pointer",
+            }}
+          >
+            <option value="livekit">LiveKit (Direct)</option>
+            <option value="youtube">YouTube</option>
+            <option value="twitch">Twitch</option>
+            <option value="facebook">Facebook</option>
+            <option value="other">Other</option>
+          </select>
+          {source !== "livekit" && (
+            <input
+              type="url"
+              value={streamUrl}
+              onChange={(e) => setStreamUrl(e.target.value)}
+              placeholder="Stream watch URL"
+              required
+              style={{
+                width: "100%",
+                padding: "13px 16px",
+                fontSize: "15px",
+                border: "1.5px solid #e0e0e0",
+                borderRadius: "12px",
+                outline: "none",
+                boxSizing: "border-box",
+                fontFamily: "inherit",
+                color: "#111",
+              }}
+            />
+          )}
           <button
             type="submit"
             disabled={isLoading}
@@ -1265,12 +1537,12 @@ const BroadcasterPage = () => {
   const [isStarting, setIsStarting] = useState(false);
   const [streamSummary, setStreamSummary] = useState<StreamSummary | null>(null);
 
-  const handleGoLive = async (title: string) => {
+  const handleGoLive = async (title: string, source: string, streamUrl: string) => {
     setIsStarting(true);
     setError(null);
     try {
       const merchantId = getCookie("shop_id") ?? "merchant-1";
-      const info = await createStream(merchantId, title);
+      const info = await createStream(merchantId, title, source, streamUrl);
       setStreamInfo(info);
       setPhase("live");
     } catch (err: unknown) {
@@ -1300,7 +1572,7 @@ const BroadcasterPage = () => {
   if (phase === "setup") {
     return (
       <>
-        <SetupCard onGoLive={(title) => void handleGoLive(title)} isLoading={isStarting} />
+        <SetupCard onGoLive={(title, source, streamUrl) => void handleGoLive(title, source, streamUrl)} isLoading={isStarting} />
         {error && (
           <div style={{ position: "fixed", bottom: "24px", left: "50%", transform: "translateX(-50%)", background: "#e53e3e", color: "#fff", padding: "10px 20px", borderRadius: "8px", fontSize: "14px" }}>
             {error}

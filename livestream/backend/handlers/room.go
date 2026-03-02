@@ -35,16 +35,22 @@ func NewRoomHandler(cfg *config.Config, blockList *models.BlockList, db *sql.DB)
 }
 
 // POST /api/livestream/create
-// Body: { "merchantId": "...", "title": "..." }
+// Body: { "merchantId": "...", "title": "...", "source": "livekit", "streamUrl": "" }
 // Returns: { "roomName", "token", "wsUrl" }
 func (h *RoomHandler) CreateStream(c *gin.Context) {
 	var req struct {
 		MerchantID string `json:"merchantId" binding:"required"`
 		Title      string `json:"title"`
+		Source     string `json:"source"`
+		StreamURL  string `json:"streamUrl"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "merchantId is required"})
 		return
+	}
+
+	if req.Source == "" {
+		req.Source = "livekit"
 	}
 
 	roomName := generateRoomName()
@@ -60,7 +66,7 @@ func (h *RoomHandler) CreateStream(c *gin.Context) {
 	}
 
 	if h.db != nil {
-		if err := models.SaveStream(h.db, roomName, req.MerchantID, req.Title); err != nil {
+		if err := models.SaveStream(h.db, roomName, req.MerchantID, req.Title, req.Source, req.StreamURL); err != nil {
 			log.Printf("failed to save stream session: %v", err)
 		}
 	}
@@ -138,16 +144,20 @@ func (h *RoomHandler) ListStreams(c *gin.Context) {
 		Title       string `json:"title"`
 		StartTime   int64  `json:"startTime"`
 		ViewerCount int    `json:"viewerCount"`
+		Source      string `json:"source"`
+		StreamURL   string `json:"streamUrl"`
 	}
 
 	result := make([]streamWithViewers, 0, len(streams))
 	for _, s := range streams {
 		viewerCount := 0
-		resp, err := h.roomClient.ListParticipants(context.Background(), &livekit.ListParticipantsRequest{
-			Room: s.RoomName,
-		})
-		if err == nil {
-			viewerCount = len(resp.Participants)
+		if s.Source == "livekit" {
+			resp, err := h.roomClient.ListParticipants(context.Background(), &livekit.ListParticipantsRequest{
+				Room: s.RoomName,
+			})
+			if err == nil {
+				viewerCount = len(resp.Participants)
+			}
 		}
 		result = append(result, streamWithViewers{
 			RoomName:    s.RoomName,
@@ -155,10 +165,27 @@ func (h *RoomHandler) ListStreams(c *gin.Context) {
 			Title:       s.Title,
 			StartTime:   s.StartTime,
 			ViewerCount: viewerCount,
+			Source:      s.Source,
+			StreamURL:   s.StreamURL,
 		})
 	}
 
 	c.JSON(http.StatusOK, result)
+}
+
+// GET /api/livestream/:roomId/status
+func (h *RoomHandler) GetStreamStatus(c *gin.Context) {
+	roomId := c.Param("roomId")
+	status, source, streamURL, err := models.GetStreamStatus(h.db, roomId)
+	if err == sql.ErrNoRows {
+		c.JSON(http.StatusNotFound, gin.H{"error": "stream not found"})
+		return
+	}
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to get status"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": status, "source": source, "streamUrl": streamURL})
 }
 
 func generateRoomName() string {

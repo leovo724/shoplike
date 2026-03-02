@@ -11,11 +11,11 @@ export interface JoinStreamResponse {
   wsUrl: string;
 }
 
-export async function createStream(merchantId: string, title?: string, signal?: AbortSignal): Promise<CreateStreamResponse> {
+export async function createStream(merchantId: string, title?: string, source?: string, streamUrl?: string, signal?: AbortSignal): Promise<CreateStreamResponse> {
   const res = await fetch(`${API_BASE}/create`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ merchantId, title: title ?? '' }),
+    body: JSON.stringify({ merchantId, title: title ?? '', source: source ?? 'livekit', streamUrl: streamUrl ?? '' }),
     signal,
   });
   if (!res.ok) throw new Error('Failed to create stream');
@@ -28,6 +28,8 @@ export interface ActiveStream {
   title: string;
   startTime: number;
   viewerCount: number;
+  source: string;
+  streamUrl: string;
 }
 
 export async function getActiveStreams(): Promise<ActiveStream[]> {
@@ -70,4 +72,16 @@ export async function blockParticipant(roomId: string, identity: string): Promis
     body: JSON.stringify({ identity }),
   });
   if (!res.ok) throw new Error('Failed to block participant');
+}
+
+export interface StreamStatus {
+  status: 'live' | 'ended';
+  source: string;
+  streamUrl: string;
+}
+
+export async function getStreamStatus(roomId: string): Promise<StreamStatus> {
+  const res = await fetch(`${API_BASE}/${roomId}/status`);
+  if (!res.ok) throw new Error('Failed to fetch stream status');
+  return res.json() as Promise<StreamStatus>;
 }
